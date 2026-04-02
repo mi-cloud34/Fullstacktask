@@ -1,0 +1,59 @@
+# ------------------------------------------------------
+# THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
+# ------------------------------------------------------
+
+type Character {
+  id: ID!
+  name: String!
+  image: String!
+  status: CharacterStatus!
+  gender: CharacterGender!
+  description: String!
+  createdAt: DateTime!
+}
+
+"""The status of a character"""
+enum CharacterStatus {
+  ALIVE
+  DEAD
+  UNKNOWN
+}
+
+"""The gender of a character"""
+enum CharacterGender {
+  MALE
+  FEMALE
+  UNKNOWN
+}
+
+"""
+A date-time string at UTC, such as 2019-12-03T09:54:33Z, compliant with the date-time format.
+"""
+scalar DateTime
+
+type Query {
+  characters(status: CharacterStatus, gender: CharacterGender, search: String, skip: Int, take: Int): [Character!]!
+  character(id: Int!): Character
+}
+
+type Mutation {
+  createCharacter(input: CreateCharacterInput!): Character!
+  updateCharacter(id: Int!, input: UpdateCharacterInput!): Character!
+  deleteCharacter(id: Int!): Character!
+}
+
+input CreateCharacterInput {
+  name: String!
+  image: String!
+  status: CharacterStatus!
+  gender: CharacterGender!
+  description: String!
+}
+
+input UpdateCharacterInput {
+  name: String
+  image: String
+  status: CharacterStatus
+  gender: CharacterGender
+  description: String
+}

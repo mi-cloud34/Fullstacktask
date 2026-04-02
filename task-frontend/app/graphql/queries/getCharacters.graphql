@@ -1,0 +1,55 @@
+query GetCharacters($status: CharacterStatus, $gender: CharacterGender, $search: String, $skip: Int, $take: Int) {
+  characters(status: $status, gender: $gender, search: $search, skip: $skip, take: $take) {
+    id
+    name
+    image
+    status
+    gender
+    description
+  }
+}
+
+query GetCharacter($id: Int!) {
+  character(id: $id) {
+    id
+    name
+    image
+    status
+    gender
+    description
+  }
+}
+
+mutation CreateCharacter($input: CreateCharacterInput!) {
+  createCharacter(input: $input) {
+    id
+    name
+    image
+    status
+    gender
+    description
+  }
+}
+
+mutation UpdateCharacter($id: Int!, $input: UpdateCharacterInput!) {
+  updateCharacter(id: $id, input: $input) {
+    id
+    name
+    image
+    status
+    gender
+    description
+  }
+}
+
+mutation DeleteCharacter($id: Int!) {
+  deleteCharacter(id: $id) {
+    id
+    name
+    image
+    status
+    gender
+    description
+  }
+}
+
